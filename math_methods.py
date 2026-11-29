@@ -1,8 +1,54 @@
 import numpy as np
 
-def least_squares():
-    """Placeholder for least squares method implementation."""
-    pass
+def least_squares(x_values, y_values):
+    """Least squares method for fitting a line to a set of data points."""
+
+    n = len(x_values)
+
+    # Calculate the slope, m, of the best fit line using the least squares formula
+    m1 = 0
+    m2 = 0
+    m3 = 0
+    m4 = 0
+
+    for i in range(n):
+        x = x_values[i]
+        y = y_values[i]
+
+        if x < 0 or x > 100:
+            raise ValueError("All x values must be between 0 and 100.")
+        if y < 0 or y > 100:
+            raise ValueError("All y values must be between 0 and 100.")
+        
+        m1 += n * x * y
+        m2 += x * y
+        m3 += n * x ** 2
+        m4 += x
+            
+
+    m4 = m4 ** 2
+
+    m = (m1 - m2) / (m3 - m4)
+
+    # Calculate the y-intercept, b, of the best fit line using the least squares formula
+    b1 = 0
+    b2 = 0
+
+    for y in y_values:
+        b1 += y / n
+
+    for x in x_values:
+        b2 += m * x / n
+
+    b = b1 - b2
+
+    return m, b # Return the slope and y-intercept of the best fit line
+    
+
+        
+        
+
+    # Calculate the slope, m, of the best fit line using the least squares formula
 
 def linear_interpolation(x_values, y_values, x):
     """Linear interpolation method for estimating values between known data points."""
@@ -30,7 +76,7 @@ def linear_interpolation(x_values, y_values, x):
     
 
 def bisection(func, a, b, tol=1e-5):
-    """Bisection method for finding roots of a function over strictly increasing or decreasing sections."""
+    """Bisection method for finding roots of a function over well defined intervals."""
 
     xl = a
     xu = b
