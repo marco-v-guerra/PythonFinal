@@ -1,5 +1,3 @@
-from curses.ascii import isdigit
-
 import matplotlib.pyplot as plt
 import numpy as np
 import math_methods as mm
