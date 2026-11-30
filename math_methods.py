@@ -111,7 +111,7 @@ def linear_interpolation_lines(x_values, y_values):
     return slopes, intercepts # Return the lists of slopes and intercepts
     
 
-def bisection(func, a, b, tol=1e-5, max_iter=30):
+def bisection(func, a, b, tol=0.1, max_iter=30):
     """Bisection method for finding roots of a function over well defined intervals."""
     try:
         xl = a
@@ -120,6 +120,7 @@ def bisection(func, a, b, tol=1e-5, max_iter=30):
 
         # Check if the difference between the upper and lower bounds is within the given tolerance
         if abs(xu - xl) < tol:
+            print(30 - max_iter, "iterations")
             return xm
         # If the difference between the bounds is not within tolerance, continue bisection
         else:
