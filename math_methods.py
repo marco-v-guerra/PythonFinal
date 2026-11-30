@@ -12,63 +12,70 @@ def least_squares(x_values, y_values):
     m3 = 0
     m4 = 0
 
-    for i in range(n):
-        x = x_values[i]
-        y = y_values[i]
+    try:
+        for i in range(n):
+            x = x_values[i]
+            y = y_values[i]
 
-        if x < 0 or x > 100:
-            raise ValueError("All x values must be between 0 and 100.")
-        if y < 0 or y > 100:
-            raise ValueError("All y values must be between 0 and 100.")
+            if x < 0 or x > 100:
+                raise ValueError("All x values must be between 0 and 100.")
+            if y < 0 or y > 100:
+                raise ValueError("All y values must be between 0 and 100.")
         
-        m1 += n * x * y
-        m21 += x
-        m22 += y
-        m3 += x ** 2
-        m4 += x
+            m1 += n * x * y
+            m21 += x
+            m22 += y
+            m3 += x ** 2
+            m4 += x
             
-    m2 = m21 * m22
-    m3 = m3 * n
-    m4 = m4 * m4
+        m2 = m21 * m22
+        m3 = m3 * n
+        m4 = m4 * m4
 
-    m = (m1 - m2) / (m3 - m4)
+        m = (m1 - m2) / (m3 - m4)
 
-    # Calculate the y-intercept, b, of the best fit line using the least squares formula
-    b1 = 0
-    b2 = 0
+        if np.isnan(m) or np.isinf(m):
+            raise ValueError("Error in calculating the slope.")
 
-    for y in y_values:
-        b1 += y / n
+        # Calculate the y-intercept, b, of the best fit line using the least squares formula
+        b1 = 0
+        b2 = 0
 
-    for x in x_values:
-        b2 += m * x / n
+        for y in y_values:
+            b1 += y / n
 
-    b = b1 - b2
+        for x in x_values:
+            b2 += m * x / n
 
-    print(f"Least Squares Line: y = {m:.4f}x + {b:.4f}")  # Print the equation of the best fit line
+        b = b1 - b2
 
-    return m, b # Return the slope and y-intercept of the best fit line
+        print(f"Least Squares Line: y = {m:.4f}x + {b:.4f}")  # Print the equation of the best fit line
+
+        return m, b # Return the slope and y-intercept of the best fit line
+
+    except ValueError as e:
+        print(f"Error: {e}")
+        return None, None
+
     
-
-        
-        
-
-    # Calculate the slope, m, of the best fit line using the least squares formula
-
 def linear_interpolation(x_values, y_values, x):
     """Linear interpolation method for estimating values between known data points."""
     
-    # Ensure that the input arrays are numpy arrays for easier maniupulation
+    try:
+        # Ensure that the input arrays are numpy arrays for easier maniupulation
+    
+        x_values = np.array(x_values)
+        y_values = np.array(y_values)
 
-    x_values = np.array(x_values)
-    y_values = np.array(y_values)
+        # Find the indices of the interval that contains the input x value
+        idx = np.searchsorted(x_values, x) - 1
 
-    # Find the indices of the interval that contains the input x value
-    idx = np.searchsorted(x_values, x) - 1
-
-    # Handle edge cases where x is outside the range of x values
-    if x < 0 or x > 100:
-        raise ValueError("Input x is outside the range of accepted x values (0 to 100).")
+        # Handle edge cases where x is outside the range of x values
+        if x < 0 or x > 100:
+            raise ValueError("Input x is outside the range of accepted x values (0 to 100).")
+    except ValueError as e:
+        print(f"Error: {e}")
+        return None
 
     # Perform linear interpolation using the two nearest data points
     x0, x1 = x_values[idx], x_values[idx + 1]
@@ -106,26 +113,29 @@ def linear_interpolation_lines(x_values, y_values):
 
 def bisection(func, a, b, tol=1e-5, max_iter=30):
     """Bisection method for finding roots of a function over well defined intervals."""
+    try:
+        xl = a
+        xu = b
+        xm = (xl + xu) / 2.0
 
-    xl = a
-    xu = b
-    xm = (xl + xu) / 2.0
-
-    # Check if the difference between the upper and lower bounds is within the given tolerance
-    if abs(xu - xl) < tol:
-        return xm
-    # If the difference between the bounds is not within tolerance, continue bisection
-    else:
-        # Checks current interval for a sign change
-        if func(xm) * func(xl) <= 0:
-            # If the function changes sign between xl and xm, the root lies in that interval
-            xu = xm
+        # Check if the difference between the upper and lower bounds is within the given tolerance
+        if abs(xu - xl) < tol:
+            return xm
+        # If the difference between the bounds is not within tolerance, continue bisection
         else:
-            # If the function does not change sign between xl and xm, the root lies in the other interval
-            xl = xm
-        if max_iter <= 0:
-            raise ValueError("Maximum number of iterations reached without convergence.")
+            # Checks current interval for a sign change
+            if func(xm) * func(xl) <= 0:
+                # If the function changes sign between xl and xm, the root lies in that interval
+                xu = xm
+            else:
+                # If the function does not change sign between xl and xm, the root lies in the other interval
+                xl = xm
+            if max_iter <= 0:
+                raise ValueError("Maximum number of iterations reached without convergence.")
 
-        # Recursively call the bisection method with the updated bounds
-        return bisection(func, xl, xu, tol, max_iter - 1)
+            # Recursively call the bisection method with the updated bounds
+            return bisection(func, xl, xu, tol, max_iter - 1)
+    except ValueError as e:
+        print(f"Error: {e}")
+        return None
 
