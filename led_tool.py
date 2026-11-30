@@ -20,7 +20,7 @@ def plot_least_squares_line(x_values, y_values, title="Least Squares Line Fit", 
     # Create the plot
     plt.figure(figsize=(10, 6))
     plt.scatter(x_values, y_values, color="blue", label="Data Points")
-    plt.plot(x_line, y_line, color="red", label=f"Least Squares Line")
+    plt.plot(x_line, y_line, color="red", label=f"Least Squares Line, y = {m:.4f}x + {b:.4f}")
     plt.title(title)
     plt.xlabel(xlabel)
     plt.ylabel(ylabel)
